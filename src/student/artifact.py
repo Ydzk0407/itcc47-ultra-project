@@ -1,21 +1,14 @@
-"""TODO: implement initial artifact data; introductory gameplay has no artifacts."""
+"""Initial artifact data; collection is handled by the runtime."""
 from src.api import ArtifactDefinition, Position
 
-
 class Artifact:
-    """Expose read-only canonical identity, position, and nonnegative value."""
-
+    __slots__ = ("_artifact_id", "_position", "_value")
     def __init__(self, artifact_id: str, position: Position, value: int) -> None:
-        raise NotImplementedError("TODO Artifact: implement constructor and properties")
-
+        data = ArtifactDefinition(artifact_id, position, value)
+        self._artifact_id, self._position, self._value = data.artifact_id, data.position, data.value
     @property
-    def artifact_id(self) -> str:
-        raise NotImplementedError("TODO Artifact.artifact_id")
-
+    def artifact_id(self) -> str: return self._artifact_id
     @property
-    def position(self) -> Position:
-        raise NotImplementedError("TODO Artifact.position")
-
+    def position(self) -> Position: return self._position
     @property
-    def value(self) -> int:
-        raise NotImplementedError("TODO Artifact.value")
+    def value(self) -> int: return self._value
